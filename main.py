@@ -2,11 +2,18 @@ from ai.pdf_reader import readPDF
 from ai.schemas import ContractData, Section, TerminationRight
 from datetime import date
 
+from langchain_core.output_parsers import StrOutputParser
+from ai.llm import get_model
+from ai.prompts.summary import summary_prompt
+
 pdf = readPDF("data/umowa.pdf")
 
-print(len(pdf))
+chain = summary_prompt | get_model() | StrOutputParser()
 
-print(pdf[:500])
+summary = chain.invoke({"contract_text":pdf})
+
+print(summary)
+
 
 
 section1 = Section(number="§1", content="1. Wynajmujący oświadcza, że jest właścicielem lokalu mieszkalnego położonego w Warszawie przy ul. Przykładowej 15, nr lokalu 7, zwanego dalej lokalem mieszkalnym. 2. Lokal mieszkalny składa się z 2 pokoi oraz przedpokoju, kuchni, łazienki z toaletą, balkonu oraz piwnicy. 3. Powierzchnia użytkowa lokalu mieszkalnego, o którym mowa w pkt 1, wynosi 48,50 m². Lokal jest objęty wpisem do księgi wieczystej o numerze WA0X/00000000/0 (zwanym dalej „wpisem do KW”) prowadzonej przez Sąd Rejonowy w Warszawie. 4. Zgodnie z wpisem do KW piwnica ma charakter pomieszczenia przynależnego, opłaty zaś będą doliczane do czynszu zgodnie z regulaminem rozliczania kosztów gospodarowania zasobami mieszkaniowymi oraz ustalania opłat za użytkowanie lokali Spółdzielni Mieszkaniowej „Przykład”.", category="Dane nieruchomości")
@@ -18,5 +25,3 @@ termination_right2 = TerminationRight(party="Wynajmujący", notice_period=1, cir
 termination_right3 = TerminationRight(party="Wynajmujący", notice_period=1, circumstances="Najemca wynajął, podnajął albo oddał do bezpłatnego użytku lokal mieszkalny lub jego część osobom trzecim bez zgody Wynajmującego.")
 
 contract_data = ContractData(rent=3200.00, deposit=4500.00, termination_rights=[termination_right1, termination_right2, termination_right3], sections=[section1,section2], kind="na czas określony", start_date=date(2027,1,1), end_date=date(2027,12,31))
-
-print(contract_data.model_dump())
