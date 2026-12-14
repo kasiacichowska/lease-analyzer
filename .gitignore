@@ -12,3 +12,4 @@ wheels/
 .env
 .DS_Store
 data/law/kodeks_cywilny.pdf
+data/index/
