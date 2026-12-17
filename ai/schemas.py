@@ -20,3 +20,15 @@ class ContractData(BaseModel):
     kind: Literal["na czas określony","na czas nieokreślony"] = Field(description="Specifies whether the duration of the contract is known.")
     start_date: date = Field(description="When the contract becomes binding")
     end_date: date | None = Field(default=None, description="When the contract stops being binding. Null for contracts of indefinite duration")
+
+class Finding(BaseModel):
+    topic: str = Field(description="The main subject of the Finding")
+    assessment: Literal["ok","uwaga","ryzyko"] = Field(description="The evaluation of the Finding. 'ok' is for clause which is complete and fair, 'uwaga' if something is missing or unclear, 'ryzyko' is for clause which is unfavourable or against the law")
+    explanation: str = Field(description="Description for the tenant in simple Polish. It contains what contract says, what the law says and what does it mean for tenant.")
+    contract_clause: str | None = Field(default=None, description="Paragraph of the contract this finding is about. E.g. '§ 6'. Null for situation if something is missing from the contract.")
+    legal_basis: list[str] = Field(default_factory=list, description="Law articles returned from find_law tool, structure: source, article. For example 'Ustawa o ochronie praw lokatorów, Art.6' Never from memory. Empty if no article was found")
+    judgments: list[str] = Field(default_factory=list, description="Court judgments returned by find_judgments tool, structure: court, case number, date. Never from memory. Empty if none were used.")
+
+class AgentReport(BaseModel):
+    agent: str = Field(description="Name of the agent that wrote this report, e.g. 'Finanse'")
+    findings: list[Finding] = Field(description="List of findings about the contract, one finding per issue")
