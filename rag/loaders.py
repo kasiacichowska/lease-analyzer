@@ -20,7 +20,7 @@ def clean_kc(text):
 
 def split_articles(text, source):
     documents = []
-    articles = re.split(r"\n(?=Art\. \d+[a-z]*\.)", text)
+    articles = re.split(r"\n(?=Art\. \d+(?:\[\d+\])?[a-z]*\.)", text)
 
     for article in articles:
         if(article.startswith("Art.")):
@@ -48,7 +48,12 @@ def load_law_documents():
         text_kc = f.read()
     text_kc = clean_kc(text_kc)
 
-    return split_articles(text_lok, "Ustawa o ochronie praw lokatorów") + split_articles(text_kc, "Kodeks cywilny")
+    #kodeks cywilny klauzule
+    with open("data/law/kc_klauzule.txt", encoding="utf-8") as f:
+        text_kc_klauzule = f.read()
+    text_kc_klauzule = clean_kc(text_kc_klauzule)
+
+    return split_articles(text_lok, "Ustawa o ochronie praw lokatorów") + split_articles(text_kc, "Kodeks cywilny") + split_articles(text_kc_klauzule, "Kodeks cywilny")
 
 def load_judgment_documents():
     documents = []

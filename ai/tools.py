@@ -5,7 +5,7 @@ from rag.search import search_law, search_judgments, format_law, format_judgment
 
 @tool(parse_docstring=True)
 def find_law(query : str) -> str:
-    """Search Polish rent law: Civil Code art. 659 - 692 and Tenant Protection Act. Use it when a legal basis is needed
+    """Search Polish rent law: Civil Code art. 659 - 692 and 385[1] - 385[3] and Tenant Protection Act. Use it when a legal basis is needed
         
         Args:
             query: short, legal topic in Polish, for example "zwrot kaucji" or "wypowiedzenie umowy najmu"
