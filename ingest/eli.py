@@ -58,3 +58,10 @@ if __name__ == "__main__":
         raise ValueError("Błąd wycinania Kodeksu Cywilnego")
     art = kc[start:end]
     save_text(art, "data/law/kc_najem.txt")
+
+    start2 = kc.find("Art. 385[1].")
+    end2 = kc.find("Art. 386.")
+    if(start2 == -1 or end2 == -1):
+        raise ValueError("Błąd wycinania Kodeksu Cywilnego (klauzule)")
+    art2 = kc[start2:end2]
+    save_text(art2, "data/law/kc_klauzule.txt")
