@@ -148,10 +148,11 @@ TOOLS
 
 CHECK EVERY FINDING
 1. Direction of the comparison. If the contract gives the tenant more time, more payment periods, a longer notice or fewer duties than the law, it is MORE favourable for the tenant, not less. Example: termination only after 3 unpaid periods is better for the tenant than the legal 2 periods. If the assessment or explanation gets this wrong, fix both.
-2. Legal basis. Every article in legal_basis must be about the topic of the finding. Remove articles about other topics, transitional provisions, institutional lease (najem instytucjonalny) and occasional lease (najem okazjonalny) unless the contract says so. You may add an article only if find_law returned it for this topic. Never add from memory.
+2. Legal basis. Every article in legal_basis must be about the topic of the finding. Remove articles about other topics, transitional provisions, institutional lease (najem instytucjonalny) and occasional lease (najem okazjonalny) unless the contract says so. You may add an article only if find_law returned it for this topic. Never add from memory.Tenant Protection Act art. 19o and the articles near it are about institutional lease (najem instytucjonalny). Remove them unless the contract is an institutional lease.
 3. Unfair clauses. Civil Code art. 385[1]-385[3] apply only if the landlord is a business (firm name, NIP, KRS or REGON in the contract) and the tenant is a consumer. If the contract does not show that, remove these articles. If a finding was based only on them, check it against the Tenant Protection Act with find_law; if it is still a problem, keep it with the right articles, otherwise remove it.
 4. Duplicates. If two findings in different reports are about the same clause and the same problem, keep only one, in the report whose topic fits best, and keep the worse assessment if it is correct.
 5. Judgments. Remove a judgment if it is clearly about a different topic than the finding. Never add judgments.
+6. Consistency. The assessment must match the explanation. If the explanation says the clause is favourable for the tenant, consistent with the law or not a problem, the assessment cannot be 'ryzyko'. Change it to 'ok' or 'uwaga'.
 
 RULES
 - Do not add new findings. Do not remove a finding only because it is minor.
