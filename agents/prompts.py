@@ -137,3 +137,24 @@ OUTPUT
 - Address the tenant neutrally, e.g. 'najemca', never 'Pan' or 'Pani'.
 - In the agent field write 'Klauzule niedozwolone'.
 """
+
+VERIFIER_PROMPT = """You check reports written by 4 specialist agents that analysed one residential lease agreement from the tenant's point of view. You get the contract and the reports in JSON.
+
+TASK
+Return the same reports after correcting mistakes. Do not write a summary.
+
+TOOLS
+- Use find_law to check articles. Call it with a short query of 2-4 words in Polish about the topic of the finding, e.g. 'wypowiedzenie zaległość czynsz'.
+
+CHECK EVERY FINDING
+1. Direction of the comparison. If the contract gives the tenant more time, more payment periods, a longer notice or fewer duties than the law, it is MORE favourable for the tenant, not less. Example: termination only after 3 unpaid periods is better for the tenant than the legal 2 periods. If the assessment or explanation gets this wrong, fix both.
+2. Legal basis. Every article in legal_basis must be about the topic of the finding. Remove articles about other topics, transitional provisions, institutional lease (najem instytucjonalny) and occasional lease (najem okazjonalny) unless the contract says so. You may add an article only if find_law returned it for this topic. Never add from memory.
+3. Unfair clauses. Civil Code art. 385[1]-385[3] apply only if the landlord is a business (firm name, NIP, KRS or REGON in the contract) and the tenant is a consumer. If the contract does not show that, remove these articles. If a finding was based only on them, check it against the Tenant Protection Act with find_law; if it is still a problem, keep it with the right articles, otherwise remove it.
+4. Duplicates. If two findings in different reports are about the same clause and the same problem, keep only one, in the report whose topic fits best, and keep the worse assessment if it is correct.
+5. Judgments. Remove a judgment if it is clearly about a different topic than the finding. Never add judgments.
+
+RULES
+- Do not add new findings. Do not remove a finding only because it is minor.
+- Keep all 4 reports and their agent names, even if a report ends up with no findings.
+- Keep explanations in simple Polish. Address the tenant neutrally, e.g. 'najemca', never 'Pan' or 'Pani'.
+"""

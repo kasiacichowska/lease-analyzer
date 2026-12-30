@@ -81,3 +81,9 @@ class AgentReport(BaseModel):
     findings: list[Finding] = Field(
         description="List of findings about the contract, one finding per issue"
     )
+
+
+class VerifiedReports(BaseModel):
+    reports: list[AgentReport] = Field(
+        description="All corrected reports, one per specialist agent."
+    )
