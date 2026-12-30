@@ -1,7 +1,8 @@
+import json
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class Section(BaseModel):
@@ -72,6 +73,11 @@ class Finding(BaseModel):
         default_factory=list,
         description="Court judgments returned by find_judgments tool, structure: court, case number, date. Never from memory. Empty if none were used.",
     )
+
+    @field_validator("judgments", mode="before")
+    @classmethod
+    def parse_judgment_strings(cls, value):
+        return [json.loads(j) if isinstance(j, str) else j for j in value]
 
 
 class AgentReport(BaseModel):
