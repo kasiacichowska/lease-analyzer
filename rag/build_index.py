@@ -1,7 +1,8 @@
 from dotenv import load_dotenv
-from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import FAISS
-from rag.loaders import load_law_documents, load_judgment_documents
+from langchain_openai import OpenAIEmbeddings
+
+from rag.loaders import load_judgment_documents, load_law_documents
 
 if __name__ == "__main__":
     load_dotenv()
@@ -13,4 +14,3 @@ if __name__ == "__main__":
     index.save_local("data/index")
 
     print(len(documents))
-

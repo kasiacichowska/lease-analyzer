@@ -1,6 +1,6 @@
-from ai.pdf_reader import readPDF
-from agents.prompts import FINANCE_PROMPT
 from agents.base import run_agent
+from agents.prompts import FINANCE_PROMPT
+from ai.pdf_reader import readPDF
 
 agreement = readPDF("data/umowa.pdf")
 result = run_agent(FINANCE_PROMPT, agreement)
