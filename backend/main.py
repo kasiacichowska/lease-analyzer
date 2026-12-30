@@ -26,6 +26,6 @@ def analyze(file: UploadFile = File(...)):
     from_graph = graph.invoke({"contract_text": pdf})
 
     summary = from_graph["summary"]
-    reports = from_graph["reports"]
+    verified_reports = from_graph["verified_reports"]
 
-    return AnalysisResponse(summary=summary, reports=reports)
+    return AnalysisResponse(summary=summary, reports=verified_reports)
