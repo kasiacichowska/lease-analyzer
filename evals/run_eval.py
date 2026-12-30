@@ -42,6 +42,18 @@ def verified_no_forbidden_articles(outputs: dict, reference_outputs: dict) -> bo
     return True
 
 
+def clause_assessments(reports, clause):
+    assessments = []
+    for report in reports:
+        for finding in report["findings"]:
+            if (
+                finding["contract_clause"] is not None
+                and clause in finding["contract_clause"]
+            ):
+                assessments.append(finding["assessment"])
+    return assessments
+
+
 def raw_no_forbidden_articles(outputs: dict, reference_outputs: dict) -> bool:
     for article in all_legal_basis(outputs["reports"]):
         for forbidden in reference_outputs["forbidden_articles"]:
@@ -50,16 +62,24 @@ def raw_no_forbidden_articles(outputs: dict, reference_outputs: dict) -> bool:
     return True
 
 
-def clause_not_risk(outputs: dict, reference_outputs: dict) -> bool:
-    for report in outputs["verified_reports"]:
-        for finding in report["findings"]:
-            if (
-                finding["contract_clause"] is not None
-                and reference_outputs["clause_not_risk"] in finding["contract_clause"]
-                and finding["assessment"] == "ryzyko"
-            ):
-                return False
+def ok_clauses_not_risk(outputs: dict, reference_outputs: dict) -> bool:
+    for clause in reference_outputs["ok_clauses"]:
+        assessments = clause_assessments(outputs["verified_reports"], clause)
+        if "ryzyko" in assessments:
+            return False
     return True
+
+
+def risk_clauses_found(outputs: dict, reference_outputs: dict) -> float | None:
+    if not reference_outputs["risk_clauses"]:
+        return {"score": None, "comment": "brak ryzyk w tej umowie"}
+    else:
+        found = 0
+        for clause in reference_outputs["risk_clauses"]:
+            assessments = clause_assessments(outputs["verified_reports"], clause)
+            if "ryzyko" in assessments:
+                found += 1
+    return found / len(reference_outputs["risk_clauses"])
 
 
 def summary_has_sections(outputs):
@@ -72,14 +92,15 @@ def summary_has_sections(outputs):
 
 client.evaluate(
     target,
-    data="lease-analyzer",
+    data="lease-analyzer-v2",
     evaluators=[
         verified_no_forbidden_articles,
         raw_no_forbidden_articles,
-        clause_not_risk,
+        ok_clauses_not_risk,
+        risk_clauses_found,
         summary_has_sections,
     ],
-    experiment_prefix="verifier-v2",
+    experiment_prefix="multi-contract",
     num_repetitions=3,
     max_concurrency=3,
 )

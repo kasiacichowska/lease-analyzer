@@ -9,7 +9,9 @@
 - Lekcje - teoria krok po kroku przed każdą częścią projektu (API, RAG, agenty, LangGraph)
 - Architektura - Claude zaproponował, jakie foldery i pliki zrobić (sama struktura, bez kodu w środku)
 - Sprawdzanie mojego kodu i szukanie błędów w tracebackach
-- Prompty - najpierw sama napisałam `FINANCE_PROMPT`, Claude uporządkował go w sekcje, a potem na jego podstawie napisał na moją prośbę `TERMINATION_PROMPT`, `REPAIRS_PROMPT`, `CLAUSES_PROMPT` i `FINAL_PROMPT`
+- Prompty - najpierw sama napisałam `FINANCE_PROMPT`, Claude uporządkował go w sekcje, a potem na jego podstawie napisał na moją prośbę `TERMINATION_PROMPT`, `REPAIRS_PROMPT`, `CLAUSES_PROMPT`, `FINAL_PROMPT` i `VERIFIER_PROMPT` (razem z dwiema regułami dodanymi po ewaluacji)
+- Gotowe do wklejenia, z wyjaśnieniem każdej linijki: konfiguracja pre-commit i GitHub Actions, `evals/create_dataset.py`, walidator wyroków w `ai/schemas.py`
+- README - napisał Claude na podstawie mojego repo i wyników ewaluacji, ja sprawdziłam i poprawiłam
 - Szkice opisów PR
 - Nazwy gałęzi i commitów
 - Ten raport - napisał go Claude, ja dałam treść (czego używałam, co działało, co poprawiałam) i poprawiłam w odpowiednich miejscach
@@ -29,7 +31,7 @@
 ## Co nie zadziałało
 
 - Podpowiedź do numeru artykułu w metadanych dawała tylko "Art." - poprawiona
-- Model OpenAI mimo promptów czasem cytuje przepisy nie na temat (art. 19o, 37) i powtarza ten sam paragraf w dwóch sekcjach
+- Model OpenAI mimo promptów cytuje przepisy nie na temat (art. 19o, 385[1]) - poprawia to dopiero agent weryfikujący, ewaluacja w LangSmith pokazała wzrost z 1/3 do 3/3
 
 ## Co poprawiałam ręcznie
 
